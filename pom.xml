@@ -19,6 +19,10 @@
     <build>
         <plugins>      
             <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
                 <version>3.6.0</version>
@@ -42,9 +46,18 @@
             </plugin>
         </plugins>
     </build>
+    
+    
 
     
     <dependencies>
+        
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.3</version>
+            <scope>test</scope>
+        </dependency>
         
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
