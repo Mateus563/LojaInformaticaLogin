@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="vendas" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="14c580d8-5cc8-42a9-b8c0-27ba838543a4">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LojaInformatica"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString>
+		<![CDATA[SELECT
+    v.id AS id_venda,
+    v.data_venda,
+    c.nome AS cliente,
+    p.nome AS produto,
+    iv.quantidade,
+    iv.subtotal,
+    v.forma_pagamento
+FROM venda v
+INNER JOIN cliente c
+    ON v.id_cliente = c.id
+INNER JOIN item_venda iv
+    ON v.id = iv.id_venda
+INNER JOIN produto p
+    ON iv.id_produto = p.id
+ORDER BY v.id, c.nome, p.nome;]]>
+	</queryString>
+	<field name="id_venda" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_venda"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_venda"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="venda"/>
+	</field>
+	<field name="data_venda" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_venda"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_venda"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="venda"/>
+	</field>
+	<field name="cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cliente"/>
+		<property name="com.jaspersoft.studio.field.label" value="cliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="produto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="produto"/>
+		<property name="com.jaspersoft.studio.field.label" value="produto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="produto"/>
+	</field>
+	<field name="quantidade" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="quantidade"/>
+		<property name="com.jaspersoft.studio.field.label" value="quantidade"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="item_venda"/>
+	</field>
+	<field name="subtotal" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="subtotal"/>
+		<property name="com.jaspersoft.studio.field.label" value="subtotal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="item_venda"/>
+	</field>
+	<field name="forma_pagamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="forma_pagamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="forma_pagamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="venda"/>
+	</field>
+	<variable name="TotalVendas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[	$F{subtotal}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="215" y="20" width="125" height="30" uuid="635d0aef-e040-47c0-8548-92071b662718"/>
+				<text><![CDATA[RELATÓRIO DE VENDAS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="-11" y="0" width="71" height="30" uuid="f58f0da3-754e-406f-af24-f564ece4d4e4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="67e4c118-a8ec-4c0a-b18e-e88a190c10e4"/>
+				</reportElement>
+				<text><![CDATA[ID da venda]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="0" width="90" height="30" uuid="97f37bcd-d3bb-4e3b-8946-723adcf3f884">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6f849ab4-6bfa-4364-969d-5e36b24c0391"/>
+				</reportElement>
+				<text><![CDATA[Data da venda]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="0" width="60" height="30" uuid="0f66badd-9e20-4f6b-8839-6729d33fc572">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5aa4c8ec-2af2-4d40-9e6f-f2c8dd1e47a2"/>
+				</reportElement>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="239" y="0" width="91" height="30" uuid="8314b8d0-8623-4701-beec-41fa84bf4b8a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="76a4b5e6-465f-4b84-b5f0-94c243aa6d34"/>
+				</reportElement>
+				<text><![CDATA[Produto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="330" y="0" width="60" height="30" uuid="40496bfb-5b51-4874-9c73-e5118d6e019c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="46f0d286-5400-4cd9-b006-2b8f8b197f55"/>
+				</reportElement>
+				<text><![CDATA[Quantidade]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="510" y="0" width="65" height="30" uuid="30dc035e-e772-4f81-96c3-ce30ee9f2714">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="432a0c3e-6593-4447-b308-897d5ef817ff"/>
+				</reportElement>
+				<text><![CDATA[Subtotal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="0" width="103" height="30" uuid="8e8cbbd3-4ca8-46e5-8558-265db282243f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="800c9959-abff-420a-9db2-1d837ebe6a66"/>
+				</reportElement>
+				<text><![CDATA[Forma de pagamento]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="10" y="30" width="40" height="30" uuid="1f5ebe83-2352-493b-9bf3-7d8dc7569056">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="67e4c118-a8ec-4c0a-b18e-e88a190c10e4"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{id_venda}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="50" y="30" width="85" height="30" uuid="471388f5-ce59-4f0f-b68f-50b01c776f28">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6f849ab4-6bfa-4364-969d-5e36b24c0391"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{data_venda}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="160" y="30" width="60" height="30" uuid="3268cedb-21dc-4811-8a94-d16b9cc0cb0b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5aa4c8ec-2af2-4d40-9e6f-f2c8dd1e47a2"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{cliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="240" y="30" width="90" height="30" uuid="761f4206-363d-4ef8-b10f-8821d1d46905">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="76a4b5e6-465f-4b84-b5f0-94c243aa6d34"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{produto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="330" y="30" width="60" height="30" uuid="d2ca3f3d-30be-4ee7-a217-34c7eb6561c5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="46f0d286-5400-4cd9-b006-2b8f8b197f55"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="493" y="30" width="82" height="30" uuid="7682342d-8b38-46ef-bb4c-0fa2a4fd79d9">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="432a0c3e-6593-4447-b308-897d5ef817ff"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="410" y="30" width="83" height="30" uuid="07085db5-1c87-42e2-ab94-52564178305f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="800c9959-abff-420a-9db2-1d837ebe6a66"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{forma_pagamento}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<textField>
+				<reportElement x="230" y="10" width="100" height="30" uuid="84bf5769-cfd4-43b7-aee9-9d43d7aafb0f"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="47" splitType="Stretch">
+			<staticText>
+				<reportElement x="213" y="6" width="128" height="30" uuid="45a82678-d948-40db-b002-7af8efe1f032"/>
+				<text><![CDATA[TOTAL DAS VENDAS:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="340" y="8" width="100" height="30" uuid="0a6a09b1-5cf9-4218-b3aa-39f9b5ceb374"/>
+				<textFieldExpression><![CDATA[$V{TotalVendas}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

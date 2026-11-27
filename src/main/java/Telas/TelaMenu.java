@@ -32,6 +32,7 @@ public class TelaMenu extends javax.swing.JFrame {
         btnCategoria = new javax.swing.JButton();
         btnVenda = new javax.swing.JButton();
         btnSair = new javax.swing.JButton();
+        btnRelatorioVendas = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Tela de Menu");
@@ -82,6 +83,15 @@ public class TelaMenu extends javax.swing.JFrame {
             }
         });
 
+        btnRelatorioVendas.setBackground(new java.awt.Color(140, 204, 204));
+        btnRelatorioVendas.setForeground(new java.awt.Color(0, 0, 0));
+        btnRelatorioVendas.setText("Gerar Relatório de Vendas");
+        btnRelatorioVendas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRelatorioVendasActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -99,13 +109,18 @@ public class TelaMenu extends javax.swing.JFrame {
                         .addComponent(btnVenda))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(174, 174, 174)
-                        .addComponent(btnSair)))
+                        .addComponent(btnSair))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(133, 133, 133)
+                        .addComponent(btnRelatorioVendas)))
                 .addContainerGap(29, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(115, 115, 115)
+                .addGap(27, 27, 27)
+                .addComponent(btnRelatorioVendas)
+                .addGap(65, 65, 65)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCliente)
                     .addComponent(btnProduto)
@@ -138,6 +153,10 @@ public class TelaMenu extends javax.swing.JFrame {
     private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
         System.exit(0);
     }//GEN-LAST:event_btnSairActionPerformed
+
+    private void btnRelatorioVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRelatorioVendasActionPerformed
+        DAO.RelatorioDAO.gerarRelatorioVendas();
+    }//GEN-LAST:event_btnRelatorioVendasActionPerformed
 
     /**
      * @param args the command line arguments
@@ -178,6 +197,7 @@ public class TelaMenu extends javax.swing.JFrame {
     private javax.swing.JButton btnCategoria;
     private javax.swing.JButton btnCliente;
     private javax.swing.JButton btnProduto;
+    private javax.swing.JButton btnRelatorioVendas;
     private javax.swing.JButton btnSair;
     private javax.swing.JButton btnVenda;
     // End of variables declaration//GEN-END:variables
