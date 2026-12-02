@@ -29,7 +29,6 @@ public class TelaVenda extends javax.swing.JFrame {
      */
     public TelaVenda() {
         initComponents();
-        setTitle("Tela de Vendas");
         setLocationRelativeTo(null);
         txtId.setEditable(false);
 
@@ -506,7 +505,7 @@ public class TelaVenda extends javax.swing.JFrame {
 
             int opcao = JOptionPane.showConfirmDialog(
                     this,
-                    "Deseja realmente remover esta venda?",
+                    "Deseja remover esta venda?",
                     "Confirmar remoção",
                     JOptionPane.YES_NO_OPTION
             );
@@ -525,11 +524,11 @@ public class TelaVenda extends javax.swing.JFrame {
 
                 try {
 
-                    // 1. Recuperar os itens da venda
+
                     List<ItemVenda> itens
                             = itemDAO.listarPorVenda(conexao, id);
 
-                    // 2. Restaurar o estoque de cada produto
+
                     for (ItemVenda item : itens) {
 
                         boolean restaurado = produtoDAO.reporEstoque(
@@ -546,17 +545,17 @@ public class TelaVenda extends javax.swing.JFrame {
                         }
                     }
 
-                    // 3. Excluir os itens vinculados
+
                     itemDAO.excluirPorVenda(conexao, id);
 
-                    // 4. Excluir a venda
+
                     if (!vendaDAO.excluir(conexao, id)) {
                         throw new SQLException(
                                 "Não foi possível excluir a venda."
                         );
                     }
 
-                    // 5. Confirmar todas as operações
+
                     conexao.commit();
 
                 } catch (SQLException | RuntimeException e) {
@@ -572,8 +571,7 @@ public class TelaVenda extends javax.swing.JFrame {
             carregarVendas();
             limparCampos();
 
-            DefaultTableModel modelo
-                    = (DefaultTableModel) tblProdutosVenda.getModel();
+            DefaultTableModel modelo = (DefaultTableModel) tblProdutosVenda.getModel();
 
             modelo.setRowCount(0);
 
@@ -598,8 +596,7 @@ public class TelaVenda extends javax.swing.JFrame {
             if (txtCodProd.getText().trim().isEmpty()
                     || txtQuant.getText().trim().isEmpty()) {
 
-                JOptionPane.showMessageDialog(this,
-                        "Informe o código do produto e a quantidade.");
+                JOptionPane.showMessageDialog(this, "Informe o código do produto e a quantidade.");
                 return;
             }
 
@@ -607,8 +604,7 @@ public class TelaVenda extends javax.swing.JFrame {
             int quantidade = Integer.parseInt(txtQuant.getText().trim());
 
             if (idProduto <= 0 || quantidade <= 0) {
-                JOptionPane.showMessageDialog(this,
-                        "O código e a quantidade devem ser maiores que zero.");
+                JOptionPane.showMessageDialog(this, "O código e a quantidade devem ser maiores que zero.");
                 return;
             }
 
@@ -616,26 +612,22 @@ public class TelaVenda extends javax.swing.JFrame {
             Produto produto = dao.buscarPorId(idProduto);
 
             if (produto == null) {
-                JOptionPane.showMessageDialog(this,
-                        "Produto não encontrado!");
+                JOptionPane.showMessageDialog(this, "Produto não encontrado!");
                 return;
             }
 
-            DefaultTableModel modelo
-                    = (DefaultTableModel) tblProdutosVenda.getModel();
+            DefaultTableModel modelo = (DefaultTableModel) tblProdutosVenda.getModel();
 
             int linhaEncontrada = -1;
             int quantidadeAtual = 0;
 
             for (int i = 0; i < modelo.getRowCount(); i++) {
-                int codigo = Integer.parseInt(
-                        modelo.getValueAt(i, 0).toString()
+                int codigo = Integer.parseInt(modelo.getValueAt(i, 0).toString()
                 );
 
                 if (codigo == idProduto) {
                     linhaEncontrada = i;
-                    quantidadeAtual = Integer.parseInt(
-                            modelo.getValueAt(i, 2).toString()
+                    quantidadeAtual = Integer.parseInt(modelo.getValueAt(i, 2).toString()
                     );
                     break;
                 }
@@ -644,9 +636,7 @@ public class TelaVenda extends javax.swing.JFrame {
             int novaQuantidade = quantidadeAtual + quantidade;
 
             if (novaQuantidade > produto.getQuantidadeEstoque()) {
-                JOptionPane.showMessageDialog(this,
-                        "Estoque insuficiente! Disponível: "
-                        + produto.getQuantidadeEstoque());
+                JOptionPane.showMessageDialog(this,"Estoque insuficiente! Disponível: " + produto.getQuantidadeEstoque());
                 return;
             }
 

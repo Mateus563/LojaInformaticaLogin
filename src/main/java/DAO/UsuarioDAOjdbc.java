@@ -18,8 +18,7 @@ public class UsuarioDAOjdbc implements UsuarioDAO {
 
     @Override
     public Usuario autenticar(String login, String senha) throws SQLException {
-        // FALHA DE SQL INJECTION: login entra direto na consulta.
-        // Tente logar com    admin' --    para ver o problema.
+
         String sql = "SELECT id, nome, login FROM usuario WHERE login = '" + login
                 + "' AND senha_hash = '" + gerarHash(senha) + "'";
 

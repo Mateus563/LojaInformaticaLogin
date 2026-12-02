@@ -280,7 +280,7 @@ public class TelaCategoria extends javax.swing.JFrame {
             return;
         }
 
-        int resposta = JOptionPane.showConfirmDialog(this, "Deseja realmente remover esta categoria?", "Confirmar exclusão", JOptionPane.YES_NO_OPTION
+        int resposta = JOptionPane.showConfirmDialog(this, "Deseja remover esta categoria?", "Confirmar exclusão", JOptionPane.YES_NO_OPTION
         );
 
         if (resposta != JOptionPane.YES_OPTION) {
@@ -293,7 +293,7 @@ public class TelaCategoria extends javax.swing.JFrame {
             CategoriaDAO dao = new CategoriaDAO();
 
             if (dao.excluir(id)) {
-                JOptionPane.showMessageDialog(this, "Categoria removida com sucesso!");
+                JOptionPane.showMessageDialog(this, "Categoria removida!");
                 carregarCategorias();
                 limparCampos();
             } else {
